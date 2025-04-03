@@ -1,0 +1,8 @@
+// glyphmd prototype entry point (the markdown renderer).
+fn greet(name: &str) -> String {
+    format!("hello, {name}")
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() > 1 && args[1] == "--version" {
