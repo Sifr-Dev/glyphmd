@@ -1,4 +1,5 @@
 // glyphmd prototype entry point (the markdown renderer).
+// prototype entry point for glyphmd
 mod words;
 
 fn greet(name: &str) -> String {
