@@ -1,0 +1,5 @@
+{
+  "name": "glyphmd",
+  "description": "Markdown processing and conversion tool",
+  "stack": [
+    "cargo"
