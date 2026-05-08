@@ -16,121 +16,112 @@
 
 </div>
 
-> glyphmd turns a README into readable terminal output:
-> headings, lists, quotes, fenced code and inline styles, with no crates and no
-> regex engine.
+Read Markdown in your terminal. glyphmd renders headings, lists, quotes, code
+blocks and bold, italic, strikethrough and links as colored text. No
+dependencies.
 
 <p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
 
-## What it is
-
-This is a small Markdown renderer that emits ANSI escape sequences. It parses a
-delimited subset into blocks (`parse_blocks`) and renders them to any `Write`
-(`render`), using a fixed palette rather than theme detection. It is meant for
-reading project documentation in a terminal, not for converting arbitrary
-CommonMark to HTML.
-
-The crate and binary are both named `sifr-md`.
-
-## Current capabilities
-
-- **Block parsing** — `#`–`####` headings, `---` horizontal rules, paragraphs,
-  `-`/`*` unordered lists, `1.` ordered lists, fenced code blocks (verbatim),
-  and `>` blockquotes (`parse_blocks`, `src/main.rs`; unit tests
-  `parses_headings_and_hr`, `parses_code_fence_verbatim`, `list_items_collected`,
-  `paragraph_soft_wraps`).
-- **Inline styling** — `**bold**`, `*italic*`, `` `code` ``, `~~strike~~`,
-  `[text](url)` rendered underlined with a dim URL (`inline`, `src/main.rs`;
-  tests `inline_styles`, `inline_link`).
-- **UTF-8 safe** — multibyte characters are copied whole, never split; invalid
-  UTF-8 is replaced lossily instead of panicking (`inline`, `read_lossy`; tests
-  `multibyte_utf8_survives_inline`, `invalid_utf8_is_lossily_replaced`).
-- **Backslash escapes** — `\` consumes the next whole character, including
-  multibyte, and a trailing lone backslash is kept verbatim (`inline`; tests
-  `escape_before_multibyte_char_emits_it_literally`,
-  `escape_suppresses_markdown_syntax`, `trailing_backslash_is_literal`).
-- **Robust on arbitrary input** — the inline scanner is asserted never to panic
-  on arbitrary char boundaries (`inline_never_panics_on_arbitrary_char_boundaries`).
-- **Input selection** — file argument, `-` or no argument for stdin (`main`);
-  `--help`/`--version`; extra arguments exit 2 with usage.
-- **Correct stream behaviour** — a broken pipe exits quietly, other stdout write
-  failures report and exit 2 (`main`; CLI tests in `tests/cli.rs`).
-- **25 tests** (14 unit, 11 CLI) plus `rustfmt`, `clippy -D warnings` and
-  `cargo doc -D warnings` in CI.
-
-## Quick start
+## Install
 
 ```sh
 git clone https://github.com/Sifr-Dev/glyphmd.git
 cd glyphmd
-cargo build --release
-./target/release/sifr-md README.md
-cat README.md | ./target/release/sifr-md
+cargo build --release --locked
 ```
 
-## Verification
+The binary is `./target/release/sifr-md`, and `cargo install --path .` puts it on
+`PATH`. The crate and the command are both named `sifr-md`; the repository is
+called glyphmd.
+
+## Quick start
+
+```sh
+./target/release/sifr-md README.md
+cat README.md | ./target/release/sifr-md      # or: ./target/release/sifr-md -
+./target/release/sifr-md --help
+```
+
+```console
+$ ./target/release/sifr-md --help
+usage: sifr-md [file.md|-]
+
+Render the documented Markdown subset as ANSI text. Reads stdin when no file is given.
+
+$ ./target/release/sifr-md --version
+sifr-md 0.1.0
+```
+
+The rendered output is coloured, so it is not pasted here: headings come out
+bold in the accent colour, bullets and numbers get their own colour, links are
+underlined with a dim URL, and everything else keeps its bytes.
+
+## What it renders
+
+| Markdown | Result |
+|---|---|
+| `#` to `####` headings, `---` | Styled headings and rules |
+| `-` or `*` lists, `1.` lists | Bullet and numbered lists, no nesting |
+| Fenced code | Printed as is, in the code colour |
+| `>` quotes | Quote blocks |
+| `**bold**` `*italic*` `` `code` `` `~~strike~~` | Styled text |
+| `[text](url)` | Underlined text with a dim URL |
+| `\` escapes | The next character is shown literally |
+
+Multibyte UTF-8 characters stay whole. Invalid UTF-8 is replaced instead of
+crashing. If the output pipe closes (`| head`), it exits quietly. Extra
+arguments exit with code 2 and a usage message.
+
+## Limits
+
+- Not full CommonMark. No nested lists, tables, images, raw HTML, footnotes,
+  setext headings, link references or autolinks.
+- No syntax highlighting in code blocks.
+- Paragraphs keep the source line breaks as spaces. No re-wrapping to the
+  terminal width.
+- Fixed colours for a dark terminal. No light mode and no `NO_COLOR` support.
+- The whole input is read into memory before rendering.
+- Inline emphasis is not CommonMark's delimiter algorithm: `**bold**` and
+  `*italic*` match the first closing delimiter, so deeply nested emphasis can
+  render differently from a spec-compliant renderer.
+
+## What it does not do
+
+- No `NO_COLOR` or `--plain` output, so there is no uncoloured mode yet.
+- No width-aware reflow.
+- No syntax highlighting for fenced code.
+- No nested lists or nested quotes.
+- No table rendering.
+
+## Testing
 
 ```sh
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked --all-targets              # 14 + 11
-cargo test --locked --release --all-targets    # 14 + 11
+cargo test --locked --all-targets
+cargo test --locked --release --all-targets
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
 ```
 
-Observed on this machine (2025-01-06; Rust 1.100.0, AMD Ryzen 7 7435HS,
-Linux 7.3.4):
-
-```text
-running 14 tests   (unit)   ... 14 passed; 0 failed
-running 11 tests   (cli)    ... 11 passed; 0 failed
+```console
+$ cargo test --locked --all-targets
+running 14 tests
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+running 11 tests
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same five commands on every push to
-`main` and every pull request.
-
-## Architecture
-
-| Path | Responsibility |
-|---|---|
-| `src/main.rs` | ANSI constants, block parser, inline scanner, renderer, CLI, unit tests |
-| `tests/cli.rs` | Process-level tests: stdin, files, `--help`, `--version`, bad arguments, broken pipe |
-| `Cargo.toml` | Crate `sifr-md` 0.1.0, no dependencies |
-
-Parsing produces `Vec<Block>`; rendering walks the blocks and writes once per
-line. There is no AST for inline content — `inline` is a recursive scanner that
-emits escape sequences directly.
-
-## Limitations
-
-- Deliberately not CommonMark: no nested lists, tables, images, raw HTML,
-  footnotes, setext headings, link references, or autolinks.
-- Inline code and fenced code are not syntax-highlighted; fences are printed
-  verbatim with the code colour.
-- Paragraph wrapping is soft (source newlines are preserved as spaces); there is
-  no width-aware reflow.
-- The palette is fixed and assumes a dark terminal; there is no light mode or
-  `NO_COLOR` support.
-- The whole input is read into memory before rendering.
-- Inline emphasis is not CommonMark's delimiter algorithm: `**bold**` and
-  `*italic*` match the first closing delimiter, so pathological nesting can
-  render differently from a spec-compliant parser.
-
-## Roadmap (NOT IMPLEMENTED)
-
-- `NO_COLOR` / `--plain` output.
-- Width-aware paragraph reflow.
-- Syntax highlighting for fenced code.
-- Nested lists and blockquote nesting.
-- Table rendering.
+25 tests, 14 unit and 11 process-level, plus rustfmt, clippy and doc checks in
+CI. The test record is in [docs/verification.md](docs/verification.md), and the
+parser and renderer layout is in [docs/architecture.md](docs/architecture.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 ---
 
 <p align="center">
   <img src="assets/negative-mark.svg" alt="Negative mark" width="40" height="40"><br>
-  Part of the <strong>Negative</strong> portfolio · <a href="README.ar.md">العربية</a>
+  <a href="README.ar.md">العربية</a>
 </p>
