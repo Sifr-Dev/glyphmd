@@ -7,6 +7,6 @@ description = "Zero-dependency Markdown to ANSI terminal renderer with headings,
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/Sifr-Dev/glyphmd"
-homepage = "https://github.com/Sifr-Dev/glyphmd"
 keywords = ["markdown", "ansi", "terminal", "renderer", "cli"]
 categories = ["text-processing", "command-line-utilities"]
+exclude = ["/.github", "/project.json"]
