@@ -4,6 +4,14 @@
 
 # glyphmd
 
+```text
+ ████ █     █   █ ████  █   █ █   █ ████
+█     █     █   █ █   █ █   █ ██ ██ █   █
+█  ██ █      ███  ████  █████ █ █ █ █   █
+█   █ █       █   █     █   █ █   █ █   █
+ ████ █████   █   █     █   █ █   █ ████
+```
+
 **Zero-dependency Markdown → ANSI terminal renderer for a documented CommonMark subset.**
 
 <p>
@@ -34,13 +42,37 @@ The binary is `./target/release/sifr-md`, and `cargo install --path .` puts it o
 `PATH`. The crate and the command are both named `sifr-md`; the repository is
 called glyphmd.
 
-## Quick start
+## Run it
 
-```sh
-./target/release/sifr-md README.md
-cat README.md | ./target/release/sifr-md      # or: ./target/release/sifr-md -
-./target/release/sifr-md --help
+Put this in `note.md`:
+
+```markdown
+# glyphmd
+
+Some **bold**, *italic* and `code` here.
+
+- first item
+- second item
+
+> quoted line
 ```
+
+Render it with `./target/release/sifr-md note.md`. Colour is written as ANSI
+escapes, so the copy below drops them with `sed` and keeps the text you see on
+screen:
+
+```console
+$ ./target/release/sifr-md note.md | sed 's/\x1b\[[0-9;]*m//g'
+
+# glyphmd
+Some bold, italic and code here.
+• first item
+• second item
+┃ quoted line
+```
+
+Headings come out bold in the accent colour, bullets and numbers get their own
+colour, links are underlined with a dim URL, and everything else keeps its bytes.
 
 ```console
 $ ./target/release/sifr-md --help
@@ -51,10 +83,6 @@ Render the documented Markdown subset as ANSI text. Reads stdin when no file is 
 $ ./target/release/sifr-md --version
 sifr-md 0.1.0
 ```
-
-The rendered output is coloured, so it is not pasted here: headings come out
-bold in the accent colour, bullets and numbers get their own colour, links are
-underlined with a dim URL, and everything else keeps its bytes.
 
 ## What it renders
 
