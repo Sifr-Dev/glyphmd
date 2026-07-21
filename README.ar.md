@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="glyphmd — عرض Markdown في الطرفية" width="100%">
+<img src="assets/banner.svg" alt="glyphmd: عرض Markdown في الطرفية" width="100%">
 
 # glyphmd
 
@@ -46,7 +46,7 @@ $ ./target/release/sifr-md --version
 sifr-md 0.1.0
 ```
 
-المخرج ملوّن، فلا أنسخه هنا: العناوين تظهر عريضة بلون التمييز، وللقوائم النقطية
+المخرج ملوّن، فلا أعرضه هنا: العناوين تظهر عريضة بلون التمييز، وللقوائم النقطية
 والمرقمة لونها، والروابط تحتها خط والرابط بلون خافت، وما سوى ذلك يبقى كما هو.
 
 ## ما الذي يعرضه
