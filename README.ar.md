@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="glyphmd — عرض Markdown في الطرفية" width="100%">
+<img src="assets/banner.svg" alt="glyphmd: عرض Markdown في الطرفية" width="100%">
 
 # glyphmd
 
