@@ -46,6 +46,26 @@ fn dash_reads_stdin() {
     assert_eq!(output.stdout, b"plain\x1b[0m\x1b[0m\n");
 }
 
+#[test]
+fn ordered_lists_print_the_number_instead_of_a_bullet() {
+    let output = run(&["-"], b"1. one\n2. two\n");
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(
+        output.stdout,
+        "\x1b[38;5;111m1.\x1b[0m one\n\x1b[38;5;111m2.\x1b[0m two\n".as_bytes()
+    );
+}
+
+#[test]
+fn a_heading_closes_the_paragraph_before_it() {
+    let output = run(&["-"], b"before\n# title\nafter\n");
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(
+        String::from_utf8_lossy(&output.stdout),
+        "before\x1b[0m\x1b[0m\n\x1b[38;5;111m\x1b[1m\n# title\x1b[0m\nafter\x1b[0m\x1b[0m\n"
+    );
+}
+
 #[cfg(unix)]
 #[test]
 fn closed_stdout_is_not_a_panic() {
@@ -65,9 +85,8 @@ fn closed_stdout_is_not_a_panic() {
     assert_eq!(output.status.code(), Some(0));
 }
 
-/// Regression: `\` before a multibyte char panicked at src/main.rs:238
-/// ("start byte index N is not a char boundary"). The escaped char must be
-/// emitted literally, whole, with no panic and exit code 0.
+/// A backslash before a multibyte character emits that character whole, with
+/// no panic and exit code 0.
 #[test]
 fn escaping_multibyte_characters_renders_literally() {
     for (input, expected_char) in [
@@ -109,7 +128,7 @@ fn escapes_still_neutralize_markdown_syntax() {
 }
 
 /// A backslash escapes exactly one character (CommonMark), so `\**` is a
-/// literal `*` followed by live italic syntax — pre-existing behaviour kept.
+/// literal `*` followed by live italic syntax.
 #[test]
 fn escape_consumes_only_one_character() {
     let output = run(&["-"], b"\\**x**\n");
@@ -137,8 +156,8 @@ fn trailing_backslash_and_lone_backslash_are_literal() {
     }
 }
 
-/// Invalid UTF-8 used to abort because `read_to_string` rejects it. It must now
-/// render lossily (U+FFFD) instead of failing, from stdin and from a real file.
+/// Invalid UTF-8 renders lossily as U+FFFD instead of failing, both from stdin
+/// and from a real file.
 #[test]
 fn invalid_utf8_is_rendered_lossily_not_rejected() {
     let broken: &[u8] = b"caf\xe9 \xff\xfe ok \\\xc3\xa9\n";

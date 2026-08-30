@@ -1,4 +1,4 @@
-//! sifr-md — zero-dependency Markdown → ANSI terminal renderer.
+//! sifr-md: zero-dependency Markdown to ANSI terminal renderer.
 //!
 //!   sifr-md [file.md]         (stdin default)
 //! Reads Markdown (CommonMark-ish subset) and writes styled bytes to stdout:
@@ -26,9 +26,15 @@ enum Block {
     Para(String),
     H(usize, String),
     CodeFence(Vec<String>),
-    List(Vec<(usize, String)>), // (depth, item)
+    List(Vec<ListItem>),
     Quote(String),
     Hr,
+}
+
+#[derive(PartialEq, Debug)]
+enum ListItem {
+    Bullet(usize, String),         // (depth, text)
+    Ordered(usize, usize, String), // (depth, number, text)
 }
 
 fn flush_para(buf: &mut String, out: &mut Vec<Block>) {
@@ -44,7 +50,7 @@ fn parse_blocks(text: &str) -> Vec<Block> {
     let mut para = String::new();
     let mut in_fence = false;
     let mut fence_lines: Vec<String> = Vec::new();
-    let mut list: Vec<(usize, String)> = Vec::new();
+    let mut list: Vec<ListItem> = Vec::new();
 
     for raw in text.lines() {
         let line = raw.trim_end();
@@ -71,13 +77,17 @@ fn parse_blocks(text: &str) -> Vec<Block> {
                 if let Some(last) = list.last_mut() {
                     let cont = line.trim();
                     if !cont.is_empty() {
-                        last.1.push(' ');
-                        last.1.push_str(cont);
+                        match last {
+                            ListItem::Bullet(_, text) | ListItem::Ordered(_, _, text) => {
+                                text.push(' ');
+                                text.push_str(cont);
+                            }
+                        }
                     }
                     continue;
                 }
             } else {
-                // a different block kind ends the list — but NOT another list item
+                // a different block kind ends the list, but another list item does not
                 let tl = line.trim();
                 let is_item =
                     tl.starts_with("- ") || tl.starts_with("* ") || split_ordered(tl).is_some();
@@ -96,18 +106,22 @@ fn parse_blocks(text: &str) -> Vec<Block> {
         }
         // headings
         if let Some(rest) = t.strip_prefix("# ") {
+            flush_para(&mut para, &mut out);
             out.push(Block::H(1, rest.to_string()));
             continue;
         }
         if let Some(rest) = t.strip_prefix("## ") {
+            flush_para(&mut para, &mut out);
             out.push(Block::H(2, rest.to_string()));
             continue;
         }
         if let Some(rest) = t.strip_prefix("### ") {
+            flush_para(&mut para, &mut out);
             out.push(Block::H(3, rest.to_string()));
             continue;
         }
         if let Some(rest) = t.strip_prefix("#### ") {
+            flush_para(&mut para, &mut out);
             out.push(Block::H(4, rest.to_string()));
             continue;
         }
@@ -127,13 +141,13 @@ fn parse_blocks(text: &str) -> Vec<Block> {
         if let Some(rest) = t.strip_prefix("- ").or_else(|| t.strip_prefix("* ")) {
             flush_para(&mut para, &mut out);
             let depth = raw.len() - raw.trim_start().len();
-            list.push((depth, rest.to_string()));
+            list.push(ListItem::Bullet(depth, rest.to_string()));
             continue;
         }
         if let Some((num, rest)) = split_ordered(t) {
             flush_para(&mut para, &mut out);
             let depth = raw.len() - raw.trim_start().len();
-            list.push((depth, format!("{num}. {rest}")));
+            list.push(ListItem::Ordered(depth, num, rest.to_string()));
             continue;
         }
         // paragraph continuation
@@ -179,7 +193,7 @@ fn inline(s: &str) -> String {
         let rest = &s[i..];
         // **bold**
         if let Some(tail) = rest.strip_prefix("**") {
-            if let Some(end) = tail.find("**") {
+            if let Some(end) = tail.find("**").filter(|end| *end > 0) {
                 out.push_str(BOLD);
                 out.push_str(&inline(&tail[..end]));
                 out.push_str(RST);
@@ -189,7 +203,7 @@ fn inline(s: &str) -> String {
         }
         // *italic*
         if let Some(tail) = rest.strip_prefix('*') {
-            if let Some(end) = tail.find('*') {
+            if let Some(end) = tail.find('*').filter(|end| *end > 0) {
                 out.push_str(ITAL);
                 out.push_str(&inline(&tail[..end]));
                 out.push_str(RST);
@@ -199,7 +213,7 @@ fn inline(s: &str) -> String {
         }
         // `code`
         if let Some(tail) = rest.strip_prefix('`') {
-            if let Some(end) = tail.find('`') {
+            if let Some(end) = tail.find('`').filter(|end| *end > 0) {
                 out.push_str(CODE);
                 out.push_str(&tail[..end]);
                 out.push_str(RST);
@@ -209,7 +223,7 @@ fn inline(s: &str) -> String {
         }
         // ~~strike~~
         if let Some(tail) = rest.strip_prefix("~~") {
-            if let Some(end) = tail.find("~~") {
+            if let Some(end) = tail.find("~~").filter(|end| *end > 0) {
                 out.push_str(DEL);
                 out.push_str(&inline(&tail[..end]));
                 out.push_str(RST);
@@ -276,9 +290,15 @@ fn render(out: &mut impl Write, blocks: &[Block]) -> io::Result<()> {
                 }
             }
             Block::List(items) => {
-                for (depth, item) in items {
+                for item in items {
+                    let (depth, marker, text) = match item {
+                        ListItem::Bullet(depth, text) => (depth, "•".to_string(), text),
+                        ListItem::Ordered(depth, number, text) => {
+                            (depth, format!("{number}."), text)
+                        }
+                    };
                     let indent = "  ".repeat(*depth / 2);
-                    writeln!(out, "{indent}{ACCENT}•{RST} {}", inline(item))?;
+                    writeln!(out, "{indent}{ACCENT}{marker}{RST} {}", inline(text))?;
                 }
             }
             Block::Quote(q) => writeln!(out, "{QUOTE}{ITAL}{}{RST}", inline(q))?,
@@ -393,8 +413,47 @@ mod tests {
     #[test]
     fn list_items_collected() {
         let b = parse_blocks("- a\n- b\n\npara\n");
-        assert_eq!(b[0], Block::List(vec![(0, "a".into()), (0, "b".into())]));
+        assert_eq!(
+            b[0],
+            Block::List(vec![
+                ListItem::Bullet(0, "a".into()),
+                ListItem::Bullet(0, "b".into()),
+            ])
+        );
         assert_eq!(b[1], Block::Para("para".into()));
+    }
+
+    #[test]
+    fn ordered_items_keep_their_numbers() {
+        let b = parse_blocks("3. three\n4. four\n");
+        assert_eq!(
+            b[0],
+            Block::List(vec![
+                ListItem::Ordered(0, 3, "three".into()),
+                ListItem::Ordered(0, 4, "four".into()),
+            ])
+        );
+    }
+
+    #[test]
+    fn heading_flushes_the_open_paragraph() {
+        let b = parse_blocks("one\n# two\nthree\n");
+        assert_eq!(
+            b,
+            vec![
+                Block::Para("one".into()),
+                Block::H(1, "two".into()),
+                Block::Para("three".into()),
+            ]
+        );
+    }
+
+    #[test]
+    fn empty_delimiters_stay_literal() {
+        assert_eq!(inline("**"), "**");
+        assert_eq!(inline("``"), "``");
+        assert_eq!(inline("****"), "****");
+        assert_eq!(inline("a ** b"), "a ** b");
     }
 
     #[test]
@@ -418,8 +477,7 @@ mod tests {
 
     #[test]
     fn escape_before_multibyte_char_emits_it_literally() {
-        // Regression: `bytes[i + 1] as char` decoded a single byte and then
-        // sliced `s[i..i + len]` mid-codepoint, panicking at src/main.rs:238.
+        // The escape target is a whole character, not one byte.
         assert_eq!(inline(r"\é"), "é");
         assert_eq!(inline(r"\—"), "—");
         assert_eq!(inline(r"\🙂"), "🙂");
@@ -454,7 +512,7 @@ mod tests {
         assert_eq!(inline(r"`\🙂`"), format!("{CODE}\\🙂{RST}"));
         assert_eq!(inline(r"~~\é~~"), format!("{DEL}é{RST}"));
         // Link labels are emitted verbatim (no nested inline parsing), so a
-        // backslash there stays literal — unchanged by this fix.
+        // backslash there stays literal.
         assert_eq!(
             inline(r"[\é](http://é.example)"),
             format!("\x1b[4m\\é{RST}{DIM} http://é.example{RST}")
