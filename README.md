@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="glyphmd: Markdown to ANSI renderer" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
 
 # glyphmd
 
@@ -50,7 +50,7 @@ the terminal shows, and `head` keeps the excerpt short:
 ```console
 $ ./target/release/sifr-md README.md | sed 's/\x1b\[[0-9;]*m//g' | head -n 10
 <div align="center">
-<img src="assets/banner.svg" alt="glyphmd: Markdown to ANSI renderer" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
 
 # glyphmd
  ████ █     █   █ ████  █   █ █   █ ████
@@ -170,13 +170,8 @@ so it measures how much text survives, not conformance. The method, the section
 table and the commands are in
 [docs/verification.md](docs/verification.md).
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/glyphmd/">glyphmd</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahy.
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="Sifr mark" width="40" height="40"><br>
-  <a href="README.ar.md">العربية</a>
-</p>
