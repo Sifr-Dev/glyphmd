@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 glyphmd is one binary built from one source file. The crate has no dependencies,
 no build script and no generated code.
 

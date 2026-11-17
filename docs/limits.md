@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 glyphmd renders a fixed subset of Markdown. The subset is small on purpose: the
 parser and renderer fit in one source file and the output is predictable. This
 page is the full statement of what the subset contains, what it leaves out, and

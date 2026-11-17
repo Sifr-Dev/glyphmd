@@ -170,6 +170,8 @@ test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 لا مطابقة المواصفة. الطريقة وجدول الأقسام والأوامر في
 [docs/verification.md](docs/verification.md).
 
+الوثائق العميقة متاحة أيضًا بالعربية في [docs/ar/](docs/ar/).
+
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/glyphmd/">glyphmd</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## الترخيص
