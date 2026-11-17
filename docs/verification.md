@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 ## Gates
 
 CI runs these commands on every push to `main` and on every pull request. All

@@ -170,6 +170,8 @@ so it measures how much text survives, not conformance. The method, the section
 table and the commands are in
 [docs/verification.md](docs/verification.md).
 
+The deep documents are also available in Arabic in [docs/ar/](docs/ar/).
+
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/glyphmd/">glyphmd</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## License
