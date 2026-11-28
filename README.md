@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Sigil — Markdown to ANSI renderer" width="100%">
+<img src="assets/banner.svg" alt="glyphmd — Markdown to ANSI renderer" width="100%">
 
-# Sigil
+# glyphmd
 
 **Zero-dependency Markdown → ANSI terminal renderer for a documented CommonMark subset.**
 
@@ -16,20 +16,20 @@
 
 </div>
 
-> Sigil (formerly `glyphmd`) turns a README into readable terminal output:
+> glyphmd (formerly `glyphmd`) turns a README into readable terminal output:
 > headings, lists, quotes, fenced code and inline styles, with no crates and no
 > regex engine.
 
 ## What it is
 
-Sigil is a small Markdown renderer that emits ANSI escape sequences. It parses a
+glyphmd is a small Markdown renderer that emits ANSI escape sequences. It parses a
 delimited subset into blocks (`parse_blocks`) and renders them to any `Write`
 (`render`), using a fixed palette rather than theme detection. It is meant for
 reading project documentation in a terminal, not for converting arbitrary
 CommonMark to HTML.
 
 The crate and binary keep their original name, `sifr-md`; the product name is
-Sigil and the repository is still `Sifr-Dev/glyphmd`.
+glyphmd and the repository is still `Sifr-Dev/glyphmd`.
 
 ## Current capabilities
 
