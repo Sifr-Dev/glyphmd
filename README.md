@@ -16,20 +16,19 @@
 
 </div>
 
-> glyphmd (formerly `glyphmd`) turns a README into readable terminal output:
+> glyphmd turns a README into readable terminal output:
 > headings, lists, quotes, fenced code and inline styles, with no crates and no
 > regex engine.
 
 ## What it is
 
-glyphmd is a small Markdown renderer that emits ANSI escape sequences. It parses a
+This is a small Markdown renderer that emits ANSI escape sequences. It parses a
 delimited subset into blocks (`parse_blocks`) and renders them to any `Write`
 (`render`), using a fixed palette rather than theme detection. It is meant for
 reading project documentation in a terminal, not for converting arbitrary
 CommonMark to HTML.
 
-The crate and binary keep their original name, `sifr-md`; the product name is
-glyphmd and the repository is still `Sifr-Dev/glyphmd`.
+The crate and binary are both named `sifr-md`.
 
 ## Current capabilities
 
@@ -122,7 +121,6 @@ emits escape sequences directly.
 - Syntax highlighting for fenced code.
 - Nested lists and blockquote nesting.
 - Table rendering.
-- Binary rename to `sigil` while keeping `sifr-md` working.
 
 ## License
 
