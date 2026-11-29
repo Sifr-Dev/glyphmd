@@ -20,6 +20,8 @@
 > headings, lists, quotes, fenced code and inline styles, with no crates and no
 > regex engine.
 
+<p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
+
 ## What it is
 
 This is a small Markdown renderer that emits ANSI escape sequences. It parses a
@@ -125,3 +127,10 @@ emits escape sequences directly.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <img src="assets/negative-mark.svg" alt="Negative mark" width="40" height="40"><br>
+  Part of the <strong>Negative</strong> portfolio · <a href="README.ar.md">العربية</a>
+</p>
