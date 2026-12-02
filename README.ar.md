@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="glyphmd: عرض Markdown في الطرفية" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
 
 # glyphmd
 
@@ -53,7 +53,7 @@ cargo build --release --locked
 ```console
 $ ./target/release/sifr-md README.ar.md | sed 's/\x1b\[[0-9;]*m//g' | head -n 10
 <div align="center">
-<img src="assets/banner.svg" alt="glyphmd: عرض Markdown في الطرفية" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
 
 # glyphmd
  ████ █     █   █ ████  █   █ █   █ ████
@@ -170,15 +170,10 @@ test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 لا مطابقة المواصفة. الطريقة وجدول الأقسام والأوامر في
 [docs/verification.md](docs/verification.md).
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/glyphmd/">glyphmd</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## الترخيص
 
 MIT، انظر [LICENSE](LICENSE). حقوق النشر (c) 2026 Mohamed Salahy.
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="علامة Sifr" width="40" height="40"><br>
-  <a href="README.md">English</a>
-</p>
 
 </div>
