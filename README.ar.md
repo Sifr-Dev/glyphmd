@@ -4,6 +4,14 @@
 
 # glyphmd
 
+```text
+ ████ █     █   █ ████  █   █ █   █ ████
+█     █     █   █ █   █ █   █ ██ ██ █   █
+█  ██ █      ███  ████  █████ █ █ █ █   █
+█   █ █       █   █     █   █ █   █ █   █
+ ████ █████   █   █     █   █ █   █ ████
+```
+
 **عارض Markdown إلى ANSI للطرفية، بلا اعتماديات، لمجموعة فرعية موثّقة من CommonMark.**
 
 </div>
@@ -28,13 +36,36 @@ cargo build --release --locked
 الملف التنفيذي هو `./target/release/sifr-md`، و`cargo install --path .` يضعه في
 `PATH`. اسم الحزمة والأمر `sifr-md`، واسم المستودع glyphmd.
 
-## البدء السريع
+## شغّله
 
-```sh
-./target/release/sifr-md README.md
-cat README.md | ./target/release/sifr-md      # أو: ./target/release/sifr-md -
-./target/release/sifr-md --help
+أنشئ الملف `note.md` بهذا المحتوى:
+
+```markdown
+# glyphmd
+
+Some **bold**, *italic* and `code` here.
+
+- first item
+- second item
+
+> quoted line
 ```
+
+اعرضه بالأمر `./target/release/sifr-md note.md`. واللون يُكتب على هيئة رموز ANSI،
+فتمرّ النسخة التالية عبر `sed` لحذفها وإبقاء النص الذي تراه على الشاشة:
+
+```console
+$ ./target/release/sifr-md note.md | sed 's/\x1b\[[0-9;]*m//g'
+
+# glyphmd
+Some bold, italic and code here.
+• first item
+• second item
+┃ quoted line
+```
+
+العناوين تظهر عريضة بلون التمييز، وللقوائم النقطية والمرقمة لونها، والروابط تحتها
+خط والرابط بلون خافت، وما سوى ذلك يبقى كما هو.
 
 ```console
 $ ./target/release/sifr-md --help
@@ -45,9 +76,6 @@ Render the documented Markdown subset as ANSI text. Reads stdin when no file is 
 $ ./target/release/sifr-md --version
 sifr-md 0.1.0
 ```
-
-المخرج ملوّن، فلا أنسخه هنا: العناوين تظهر عريضة بلون التمييز، وللقوائم النقطية
-والمرقمة لونها، والروابط تحتها خط والرابط بلون خافت، وما سوى ذلك يبقى كما هو.
 
 ## ما الذي يعرضه
 
