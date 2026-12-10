@@ -38,8 +38,8 @@ cd glyphmd
 cargo build --release --locked
 ```
 
-The binary is `./target/release/sifr-md`, and `cargo install --path .` puts it
-on `PATH`. The crate and the command are both named `sifr-md`; the repository is
+The binary is `./target/release/glyphmd`, and `cargo install --path .` puts it
+on `PATH`. The crate and the command are both named `glyphmd`; the repository is
 called glyphmd.
 
 ## Quick start
@@ -48,7 +48,7 @@ Render this README. `sed` removes the ANSI sequences so the text below is what
 the terminal shows, and `head` keeps the excerpt short:
 
 ```console
-$ ./target/release/sifr-md README.md | sed 's/\x1b\[[0-9;]*m//g' | head -n 10
+$ ./target/release/glyphmd README.md | sed 's/\x1b\[[0-9;]*m//g' | head -n 10
 <div align="center">
 <p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
 
@@ -80,7 +80,7 @@ Some **bold**, *italic* and `code` here.
 ```
 
 ```console
-$ ./target/release/sifr-md examples/note.md | sed 's/\x1b\[[0-9;]*m//g'
+$ ./target/release/glyphmd examples/note.md | sed 's/\x1b\[[0-9;]*m//g'
 
 # note
 Some bold, italic and code here.

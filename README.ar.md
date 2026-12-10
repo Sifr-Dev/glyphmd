@@ -42,8 +42,8 @@ cd glyphmd
 cargo build --release --locked
 ```
 
-الملف التنفيذي هو `./target/release/sifr-md`، و`cargo install --path .` يضعه في
-`PATH`. اسم الحزمة والأمر `sifr-md`، واسم المستودع glyphmd.
+الملف التنفيذي هو `./target/release/glyphmd`، و`cargo install --path .` يضعه في
+`PATH`. اسم الحزمة والأمر `glyphmd`، واسم المستودع glyphmd.
 
 ## البدء السريع
 
@@ -51,7 +51,7 @@ cargo build --release --locked
 `head` المقطع:
 
 ```console
-$ ./target/release/sifr-md README.ar.md | sed 's/\x1b\[[0-9;]*m//g' | head -n 10
+$ ./target/release/glyphmd README.ar.md | sed 's/\x1b\[[0-9;]*m//g' | head -n 10
 <div align="center">
 <p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
 
@@ -81,7 +81,7 @@ Some **bold**, *italic* and `code` here.
 ```
 
 ```console
-$ ./target/release/sifr-md examples/note.md | sed 's/\x1b\[[0-9;]*m//g'
+$ ./target/release/glyphmd examples/note.md | sed 's/\x1b\[[0-9;]*m//g'
 
 # note
 Some bold, italic and code here.
