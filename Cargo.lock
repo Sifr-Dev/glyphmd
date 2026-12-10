@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "sifr-md"
+name = "glyphmd"
 version = "0.1.0"

@@ -54,7 +54,7 @@ These were run against the release binary.
 Output piped to another process keeps its ANSI sequences:
 
 ```console
-$ printf '# h\n' | ./target/release/sifr-md - | sed -n l
+$ printf '# h\n' | ./target/release/glyphmd - | sed -n l
 \033[38;5;111m\033[1m$
 # h\033[0m$
 ```
@@ -62,7 +62,7 @@ $ printf '# h\n' | ./target/release/sifr-md - | sed -n l
 `NO_COLOR` changes nothing, because the variable is never read:
 
 ```console
-$ printf '# h\n' | NO_COLOR=1 ./target/release/sifr-md - | sed -n l
+$ printf '# h\n' | NO_COLOR=1 ./target/release/glyphmd - | sed -n l
 \033[38;5;111m\033[1m$
 # h\033[0m$
 ```
@@ -71,29 +71,29 @@ A 5000-character line comes out as one 5000-character line. No width is queried
 and no wrapping is applied:
 
 ```console
-$ python3 -c "print('a'*5000)" | ./target/release/sifr-md - | sed 's/\x1b\[[0-9;]*m//g' | awk '{print length($0)}'
+$ python3 -c "print('a'*5000)" | ./target/release/glyphmd - | sed 's/\x1b\[[0-9;]*m//g' | awk '{print length($0)}'
 5000
 ```
 
 Wide characters pass through unchanged:
 
 ```console
-$ printf '你好 🙂 صفر\n' | ./target/release/sifr-md - | sed 's/\x1b\[[0-9;]*m//g'
+$ printf '你好 🙂 صفر\n' | ./target/release/glyphmd - | sed 's/\x1b\[[0-9;]*m//g'
 你好 🙂 صفر
 ```
 
 A consumer that stops reading closes the pipe without an error:
 
 ```console
-$ seq 100000 | ./target/release/sifr-md - | head -n 2 >/dev/null; echo "${PIPESTATUS[1]}"
+$ seq 100000 | ./target/release/glyphmd - | head -n 2 >/dev/null; echo "${PIPESTATUS[1]}"
 0
 ```
 
 A missing file is reported on stderr and exits 2:
 
 ```console
-$ ./target/release/sifr-md /tmp/opencode/missing.md; echo "exit=$?"
-sifr-md: cannot read /tmp/opencode/missing.md: No such file or directory (os error 2)
+$ ./target/release/glyphmd /tmp/opencode/missing.md; echo "exit=$?"
+glyphmd: cannot read /tmp/opencode/missing.md: No such file or directory (os error 2)
 exit=2
 ```
 
@@ -104,7 +104,7 @@ text. It is development tooling and uses only the Python standard library.
 
 ```sh
 curl -fsSL -o /tmp/opencode/spec-0.31.2.json https://spec.commonmark.org/0.31.2/spec.json
-python3 scripts/commonmark-audit.py ./target/release/sifr-md /tmp/opencode/spec-0.31.2.json
+python3 scripts/commonmark-audit.py ./target/release/glyphmd /tmp/opencode/spec-0.31.2.json
 ```
 
 ```console
