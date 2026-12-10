@@ -1,6 +1,6 @@
-//! sifr-md: zero-dependency Markdown to ANSI terminal renderer.
+//! glyphmd: zero-dependency Markdown to ANSI terminal renderer.
 //!
-//!   sifr-md [file.md]         (stdin default)
+//!   glyphmd [file.md]         (stdin default)
 //! Reads Markdown (CommonMark-ish subset) and writes styled bytes to stdout:
 //!   headings (#..####), **bold**, *italic*, `code`, ``` fences, - lists,
 //!   1. ordered lists, > blockquote, --- hr, \[text\](url), ~~strike~~
@@ -307,7 +307,7 @@ fn render(out: &mut impl Write, blocks: &[Block]) -> io::Result<()> {
     Ok(())
 }
 
-const USAGE: &str = "usage: sifr-md [file.md|-]\n\nRender the documented Markdown subset as ANSI text. Reads stdin when no file is given.\n";
+const USAGE: &str = "usage: glyphmd [file.md|-]\n\nRender the documented Markdown subset as ANSI text. Reads stdin when no file is given.\n";
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -316,7 +316,7 @@ fn main() {
         return;
     }
     if args.len() == 1 && matches!(args[0].as_str(), "--version" | "-V") {
-        println!("sifr-md 0.1.0");
+        println!("glyphmd 0.1.0");
         return;
     }
     if args.len() > 1
@@ -324,7 +324,7 @@ fn main() {
             .first()
             .is_some_and(|arg| arg.starts_with('-') && arg != "-")
     {
-        eprintln!("sifr-md: {USAGE}");
+        eprintln!("glyphmd: {USAGE}");
         std::process::exit(2);
     }
     let file = args.first().filter(|arg| arg.as_str() != "-");
@@ -335,7 +335,7 @@ fn main() {
         if error.kind() == io::ErrorKind::BrokenPipe {
             return;
         }
-        eprintln!("sifr-md: stdout write failed: {error}");
+        eprintln!("glyphmd: stdout write failed: {error}");
         std::process::exit(2);
     }
 }
@@ -364,7 +364,7 @@ fn read_lossy(
     let bytes = match read() {
         Ok(bytes) => bytes,
         Err(e) => {
-            eprintln!("sifr-md: {label}: {e}");
+            eprintln!("glyphmd: {label}: {e}");
             std::process::exit(2);
         }
     };

@@ -2,7 +2,7 @@ use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn run(args: &[&str], input: &[u8]) -> std::process::Output {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sifr-md"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_glyphmd"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -23,10 +23,10 @@ fn run(args: &[&str], input: &[u8]) -> std::process::Output {
 fn help_and_version_are_cli_operations() {
     let help = run(&["--help"], b"");
     assert!(help.status.success());
-    assert!(String::from_utf8_lossy(&help.stdout).contains("usage: sifr-md"));
+    assert!(String::from_utf8_lossy(&help.stdout).contains("usage: glyphmd"));
     let version = run(&["--version"], b"");
     assert!(version.status.success());
-    assert_eq!(version.stdout, b"sifr-md 0.1.0\n");
+    assert_eq!(version.stdout, b"glyphmd 0.1.0\n");
 }
 
 #[test]
@@ -35,7 +35,7 @@ fn invalid_arguments_fail_without_rendering() {
         let output = run(&args, b"# not rendered\n");
         assert_eq!(output.status.code(), Some(2));
         assert!(output.stdout.is_empty());
-        assert!(String::from_utf8_lossy(&output.stderr).contains("usage: sifr-md"));
+        assert!(String::from_utf8_lossy(&output.stderr).contains("usage: glyphmd"));
     }
 }
 
@@ -74,7 +74,7 @@ fn closed_stdout_is_not_a_panic() {
     unsafe { assert_eq!(libc_pipe(descriptors.as_mut_ptr()), 0) };
     let (read_fd, write_fd) = (descriptors[0], descriptors[1]);
     unsafe { libc_close(read_fd) };
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sifr-md"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_glyphmd"))
         .stdin(Stdio::piped())
         .stdout(unsafe { Stdio::from_raw_fd(write_fd) })
         .stderr(Stdio::piped())
@@ -176,7 +176,7 @@ fn invalid_utf8_is_rendered_lossily_not_rejected() {
         "escape pair must survive as é: {text:?}"
     );
 
-    let path = std::env::temp_dir().join("sifr-md-invalid-utf8.md");
+    let path = std::env::temp_dir().join("glyphmd-invalid-utf8.md");
     std::fs::write(&path, broken).unwrap();
     let file_output = run(&[path.to_str().unwrap()], b"");
     std::fs::remove_file(&path).ok();

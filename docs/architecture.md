@@ -10,7 +10,7 @@ no build script and no generated code.
 | `src/main.rs` | ANSI palette, block parser, inline scanner, renderer, CLI and unit tests |
 | `tests/cli.rs` | Process-level tests: stdin, files, help, version, bad arguments, broken pipe, escapes and invalid UTF-8 |
 | `scripts/commonmark-audit.py` | Development audit against the CommonMark example set; not part of the binary |
-| `Cargo.toml` | Crate `sifr-md` 0.1.0, edition 2021, no dependencies |
+| `Cargo.toml` | Crate `glyphmd` 0.1.0, edition 2021, no dependencies |
 
 ## Pipeline
 
@@ -98,5 +98,5 @@ resets; that is harmless and keeps the writer simple.
 
 The unit tests live in `src/main.rs` and call the parser, scanner and renderer
 directly. The integration tests in `tests/cli.rs` spawn
-`CARGO_BIN_EXE_sifr-md` and assert on bytes, exit status and stderr. Test counts
+`CARGO_BIN_EXE_glyphmd` and assert on bytes, exit status and stderr. Test counts
 and the current results are in [verification.md](verification.md).

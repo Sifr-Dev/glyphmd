@@ -1,5 +1,5 @@
 [package]
-name = "sifr-md"
+name = "glyphmd"
 version = "0.1.0"
 edition = "2021"
 authors = ["Mohamed Salahy"]
