@@ -110,23 +110,7 @@ palette is in [docs/architecture.md](docs/architecture.md).
 | `\` escapes | The next character printed literally |
 
 The full subset, including the rules for continuation lines and empty
-delimiters, is in [docs/limits.md](docs/limits.md).
-
-## What it does not do
-
-- No HTML. Tags are copied as text, and entities such as `&amp;` are not
-  decoded.
-- No tables, images, footnotes, setext headings or indented code blocks. An
-  image prints as `!`, its alt text and its source.
-- No reference links, autolinks or link titles. A label is not inline parsed.
-- No nested lists or quotes, and no task list checkboxes.
-- No width awareness. Prose is not wrapped, code is not padded, and CJK or emoji
-  width is not measured. Long lines and wide characters pass through as bytes.
-- No colour control. ANSI is always written, including into a pipe or a file;
-  `NO_COLOR`, `TERM` and the terminal size are ignored.
-- No syntax highlighting and no line numbers.
-- No streaming. The whole input is read into memory before rendering.
-- No sanitisation. Escape and control bytes in the source reach the terminal.
+delimiters, is in .
 
 ## Terminal behaviour
 
