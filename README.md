@@ -1,6 +1,6 @@
 <div align="center">
 
-<p align="center"><img src="assets/brand/product.svg" alt="glyphmd" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/glyphmd/main/.github/banner.svg" alt="glyphmd" width="72" height="72"></p>
 
 # glyphmd
 
