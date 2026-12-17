@@ -160,4 +160,4 @@ The deep documents are also available in Arabic in [docs/ar/](docs/ar/).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahy.
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahi.
