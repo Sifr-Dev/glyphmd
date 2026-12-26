@@ -464,13 +464,13 @@ mod tests {
 
     #[test]
     fn utf8_passthrough() {
-        let b = parse_blocks("صفر — built from zero\n");
-        assert_eq!(b[0], Block::Para("صفر — built from zero".into()));
+        let b = parse_blocks("صفر € built from zero\n");
+        assert_eq!(b[0], Block::Para("صفر € built from zero".into()));
     }
 
     #[test]
     fn multibyte_utf8_survives_inline() {
-        for text in ["é", "—", "🙂", "صفر", "aé—🙂b", "é🙂é"] {
+        for text in ["é", "€", "🙂", "صفر", "aé€🙂b", "é🙂é"] {
             assert_eq!(inline(text), text, "input {text:?}");
         }
     }
@@ -479,7 +479,7 @@ mod tests {
     fn escape_before_multibyte_char_emits_it_literally() {
         // The escape target is a whole character, not one byte.
         assert_eq!(inline(r"\é"), "é");
-        assert_eq!(inline(r"\—"), "—");
+        assert_eq!(inline(r"\€"), "€");
         assert_eq!(inline(r"\🙂"), "🙂");
         assert_eq!(inline("a\\école"), "aécole");
         assert_eq!(inline("x\\🙂y"), "x🙂y");
@@ -508,7 +508,7 @@ mod tests {
     #[test]
     fn escape_inside_inline_constructs_is_unicode_safe() {
         assert_eq!(inline(r"**\é**"), format!("{BOLD}é{RST}"));
-        assert_eq!(inline(r"*\—*"), format!("{ITAL}—{RST}"));
+        assert_eq!(inline(r"*\€*"), format!("{ITAL}€{RST}"));
         assert_eq!(inline(r"`\🙂`"), format!("{CODE}\\🙂{RST}"));
         assert_eq!(inline(r"~~\é~~"), format!("{DEL}é{RST}"));
         // Link labels are emitted verbatim (no nested inline parsing), so a
@@ -522,7 +522,7 @@ mod tests {
     #[test]
     fn inline_never_panics_on_arbitrary_char_boundaries() {
         // Every prefix/suffix combination of mixed-width text must render.
-        let text = "aé—🙂*`~[]()\\# صفر";
+        let text = "aé€🙂*`~[]()\\# صفر";
         for start in text.char_indices().map(|(i, _)| i) {
             for end in text
                 .char_indices()

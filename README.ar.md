@@ -110,7 +110,7 @@ Some bold, italic and code here.
 | `[نص](رابط)` | نص بخط تحته ووجهة بلون خافت |
 | هروب `\` | يُطبع الحرف التالي حرفيًا |
 
-المجموعة الكاملة، بما فيها قواعد أسطر المتابعة والفواصل الفارغة، في [docs/ar/architecture.md](ar/architecture.md).
+المجموعة الكاملة، بما فيها قواعد أسطر المتابعة والفواصل الفارغة، في [docs/ar/architecture.md](docs/ar/architecture.md).
 
 ## سلوك الطرفية
 
@@ -155,10 +155,10 @@ test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 
 الوثائق العميقة متاحة أيضًا بالعربية في [docs/ar/](docs/ar/).
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/glyphmd/">glyphmd</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://salahi.dev/work/glyphmd">glyphmd</a> · part of <a href="https://salahi.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
 
 ## الترخيص
 
-MIT، انظر [LICENSE](LICENSE). حقوق النشر (c) 2026 Mohamed Salahy.
+MIT، انظر [LICENSE](LICENSE). حقوق النشر (c) 2026 Mohamed Abdullah Salahi.
 
 </div>

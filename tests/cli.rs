@@ -91,7 +91,7 @@ fn closed_stdout_is_not_a_panic() {
 fn escaping_multibyte_characters_renders_literally() {
     for (input, expected_char) in [
         ("\\é\n", "\u{e9}"),     // 2-byte
-        ("\\—\n", "\u{2014}"),   // 3-byte
+        ("\\€\n", "\u{20ac}"),   // 3-byte
         ("\\🙂\n", "\u{1F642}"), // 4-byte
     ] {
         let output = run(&["-"], input.as_bytes());
@@ -112,9 +112,9 @@ fn escaping_multibyte_characters_renders_literally() {
 
 #[test]
 fn escapes_inside_mixed_multibyte_text_are_unicode_safe() {
-    let output = run(&["-"], "صفر \\🙂 é \\— fin\n".as_bytes());
+    let output = run(&["-"], "صفر \\🙂 é \\€ fin\n".as_bytes());
     assert_eq!(output.status.code(), Some(0));
-    assert_eq!(output.stdout, "صفر 🙂 é — fin\x1b[0m\x1b[0m\n".as_bytes());
+    assert_eq!(output.stdout, "صفر 🙂 é € fin\x1b[0m\x1b[0m\n".as_bytes());
 }
 
 #[test]
