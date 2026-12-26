@@ -94,8 +94,8 @@ $ seq 100000 | ./target/release/glyphmd - | head -n 2 >/dev/null; echo "${PIPEST
 الملف الغائب يُبلَّغ عنه على stderr ويخرج بـ 2:
 
 ```console
-$ ./target/release/glyphmd /tmp/opencode/missing.md; echo "exit=$?"
-glyphmd: cannot read /tmp/opencode/missing.md: No such file or directory (os error 2)
+$ ./target/release/glyphmd /tmp/check/missing.md; echo "exit=$?"
+glyphmd: cannot read /tmp/check/missing.md: No such file or directory (os error 2)
 exit=2
 ```
 
@@ -105,8 +105,8 @@ exit=2
 تستخدم مكتبة Python القياسية فقط.
 
 ```sh
-curl -fsSL -o /tmp/opencode/spec-0.31.2.json https://spec.commonmark.org/0.31.2/spec.json
-python3 scripts/commonmark-audit.py ./target/release/glyphmd /tmp/opencode/spec-0.31.2.json
+curl -fsSL -o /tmp/check/spec-0.31.2.json https://spec.commonmark.org/0.31.2/spec.json
+python3 scripts/commonmark-audit.py ./target/release/glyphmd /tmp/check/spec-0.31.2.json
 ```
 
 ```console

@@ -110,7 +110,7 @@ palette is in [docs/architecture.md](docs/architecture.md).
 | `\` escapes | The next character printed literally |
 
 The full subset, including the rules for continuation lines and empty
-delimiters, is in .
+delimiters, is in [docs/architecture.md](docs/architecture.md).
 
 ## Terminal behaviour
 

@@ -92,8 +92,8 @@ $ seq 100000 | ./target/release/glyphmd - | head -n 2 >/dev/null; echo "${PIPEST
 A missing file is reported on stderr and exits 2:
 
 ```console
-$ ./target/release/glyphmd /tmp/opencode/missing.md; echo "exit=$?"
-glyphmd: cannot read /tmp/opencode/missing.md: No such file or directory (os error 2)
+$ ./target/release/glyphmd /tmp/check/missing.md; echo "exit=$?"
+glyphmd: cannot read /tmp/check/missing.md: No such file or directory (os error 2)
 exit=2
 ```
 
@@ -103,8 +103,8 @@ The audit renders every example from CommonMark 0.31.2 and compares the visible
 text. It is development tooling and uses only the Python standard library.
 
 ```sh
-curl -fsSL -o /tmp/opencode/spec-0.31.2.json https://spec.commonmark.org/0.31.2/spec.json
-python3 scripts/commonmark-audit.py ./target/release/glyphmd /tmp/opencode/spec-0.31.2.json
+curl -fsSL -o /tmp/check/spec-0.31.2.json https://spec.commonmark.org/0.31.2/spec.json
+python3 scripts/commonmark-audit.py ./target/release/glyphmd /tmp/check/spec-0.31.2.json
 ```
 
 ```console

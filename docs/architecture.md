@@ -44,7 +44,7 @@ All source lines are right-trimmed before block classification. Code fence
 content is the exception: it is stored exactly as read, including trailing
 spaces. Indentation is counted as bytes from the start of the line to the first
 non-space character, and the renderer uses it to indent an item that started
-with whitespace. Nested list markers are not parsed as new items; see
+with whitespace. Nested list markers are not parsed as new items.
 
 `inline` is a recursive byte-indexed scanner. At each position it checks, in
 order, `**`, `*`, `` ` ``, `~~`, `[text](target)` and a backslash escape. An
